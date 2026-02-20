@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSphere OS | The Future of Work</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="galaxy-bg"></div>
+    <div id="overlay"></div>
+
+    <!-- Start Menu Overlay -->
+    <div id="start-menu" class="glass-panel hidden">
+        <div class="start-header">
+            <div class="user-info">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                <span>Felix Nova</span>
+            </div>
+            <div class="power-btns">
+                <span title="Lock">🔒</span>
+                <span title="Power Off">⏻</span>
+            </div>
+        </div>
+        <div class="start-content">
+            <div class="all-apps">
+                <h3>All Apps</h3>
+                <div class="apps-list">
+                    <div class="app-item" onclick="openApp('photos')">🖼️ Photos</div>
+                    <div class="app-item" onclick="openApp('ps')">Ps Photoshop</div>
+                    <div class="app-item" onclick="openApp('social')">💬 Social</div>
+                    <div class="app-item" onclick="openApp('calendar')">🗓️ Calendar</div>
+                    <div class="app-item" onclick="openApp('music')">🎵 Music</div>
+                    <div class="app-item" onclick="openApp('notion')">Nt Notion</div>
+                    <div class="app-item" onclick="openApp('zoom')">Zm Zoom</div>
+                    <div class="app-item" onclick="openApp('mail')">📧 Mail</div>
+                </div>
+            </div>
+            <div class="pinned-section">
+                <h3>Pinned</h3>
+                <div class="pinned-grid">
+                    <div class="pin" onclick="openApp('files')">📂</div>
+                    <div class="pin" onclick="openApp('terminal')">�</div>
+                    <div class="pin" onclick="openApp('sketch')">Sk</div>
+                    <div class="pin" onclick="openApp('settings')">⚙️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Taskbar -->
+    <header id="taskbar" class="glass-heavy">
+        <div class="taskbar-left">
+            <div id="start-btn" class="nova-orb ripple">
+                <div class="orb-aura"></div>
+                <div class="orb-core"></div>
+            </div>
+            <span class="os-name">Nova</span>
+        </div>
+        
+        <div class="taskbar-center">
+            <div class="search-container">
+                <div class="search-bar glass-light">
+                    <span class="icon">🔍</span>
+                    <input type="text" placeholder="Search apps, files, web, and ask AI...">
+                </div>
+                <div id="active-taskbar-apps" class="pinned-apps">
+                    <!-- Dynamic active app icons here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="taskbar-right">
+            <div class="status-group">
+                <div class="time-date">
+                    <div id="clock">9:38 PM</div>
+                    <div id="date">Tue, Apr 23</div>
+                </div>
+                <div class="status-icons">
+                    <span class="icon">📶</span>
+                    <div class="notif-bell">
+                        <span class="icon">🔔</span>
+                        <div class="notif-dot"></div>
+                    </div>
+                    <span class="icon">📷</span>
+                </div>
+                <div class="profile-pic">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="desktop">
+        <!-- Desktop Shortcuts -->
+        <div id="desktop-grid">
+            <div class="desktop-icon" ondblclick="openApp('files')">
+                <div class="icon-shape">🖥️</div>
+                <span>Nova Computer</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('trash')">
+                <div class="icon-shape">🗑️</div>
+                <span>Trash</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openApp('notion')">
+                <div class="icon-shape">📄</div>
+                <span>Notes</span>
+            </div>
+        </div>
+
+        <!-- Quick Access Panel (Left) -->
+        <section id="quick-access" class="glass-panel">
+            <div class="panel-header">
+                <div class="search-tiny">🔍 Quick Access</div>
+                <div class="view-options">
+                    <span>🕒</span>
+                    <span>📑</span>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3>Recent Files</h3>
+                <ul class="file-list">
+                    <li><span class="file-icon">📁</span> Project Presentation.pptx <span class="ext">5.3k</span></li>
+                    <li><span class="file-icon">📊</span> Financial Report Q1.xlsx <span class="ext">4.2k</span></li>
+                    <li><span class="file-icon">📐</span> UI Design.sketch <span class="ext">8.3k</span></li>
+                    <li><span class="file-icon">🖼️</span> logo_design.psd <span class="ext">2.1k</span></li>
+                    <li><span class="file-icon">📝</span> meeting_notes.doc <span class="ext">1.5k</span></li>
+                </ul>
+            </div>
+            <div class="panel-footer">
+                <button class="glass-btn"><span>🏠</span> Cube View</button>
+                <button class="glass-btn" onclick="openApp('files')"><span>📂</span> File Explorer</button>
+            </div>
+            <div class="panel-bottom-controls">
+                <span title="Info">ℹ️</span>
+                <span title="Feedback">💬</span>
+                <div class="spacer"></div>
+                <span id="close-all-btn" title="Close All Apps">🚫</span>
+                <span id="theme-btn" title="Toggle Theme">🌙</span>
+                <span title="Power">⏻</span>
+            </div>
+        </section>
+
+        <!-- 3D Workspace Cube -->
+        <div class="cube-viewport-container">
+            <div class="cube-viewport">
+                <div id="workspace-cube" class="cube show-front">
+                    <!-- Personal Face -->
+                    <div class="cube-face face-front">
+                        <div class="face-header">
+                            <span class="icon">👤</span> Personal
+                        </div>
+                        <div class="app-grid-in">
+                            <div class="app-in" onclick="openApp('photos')">🖼️</div>
+                            <div class="app-in" onclick="openApp('social')">💬</div>
+                            <div class="app-in" onclick="openApp('calendar')">🗓️</div>
+                            <div class="app-in" onclick="openApp('music')">🎵</div>
+                            <div class="app-in" onclick="openApp('notes')">📝</div>
+                            <div class="app-in" onclick="openApp('settings')">⚙️</div>
+                            <div class="app-in" onclick="openApp('store')">🛍️</div>
+                            <div class="app-in" onclick="openApp('terminal')">💻</div>
+                        </div>
+                        <div class="face-footer">
+                            <button class="switch-inner-btn">Go to Work</button>
+                        </div>
+                    </div>
+                    <!-- Work Face -->
+                    <div class="cube-face face-right">
+                        <div class="face-header">
+                            <span class="icon">💼</span> Work
+                        </div>
+                        <div class="app-grid-in">
+                            <div class="app-in" onclick="openApp('ps')">Ps</div>
+                            <div class="app-in" onclick="openApp('sketch')">Sk</div>
+                            <div class="app-in" onclick="openApp('notion')">Nt</div>
+                            <div class="app-in" onclick="openApp('zoom')">Zm</div>
+                            <div class="app-in" onclick="openApp('mail')">📧</div>
+                            <div class="app-in" onclick="openApp('slack')">Sl</div>
+                            <div class="app-in" onclick="openApp('files')">📂</div>
+                            <div class="app-in" onclick="openApp('settings')">⚙️</div>
+                        </div>
+                        <div class="face-footer">
+                            <button class="switch-inner-btn">Go Personal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Ground Reflection / Controls -->
+            <div class="cube-base">
+                <button id="main-switch-btn" class="glass-btn-pill"><span>👤</span> Switch Desktop <span>•••</span></button>
+            </div>
+        </div>
+
+        <!-- Floating Widgets (Right) -->
+        <aside id="widgets-side">
+            <!-- Now Playing -->
+            <div class="widget glass-widget now-playing-widget">
+                <div class="widget-head">🎵 Now Playing</div>
+                <div class="track-info">
+                    <div class="track-art">
+                        <img src="https://api.dicebear.com/7.x/initials/svg?seed=IntoTheStars&backgroundColor=b6e3f4" alt="Art">
+                    </div>
+                    <div class="track-text">
+                        <h3>Into the Stars</h3>
+                        <p>Saiya Synth</p>
+                    </div>
+                    <span class="heart">❤️</span>
+                </div>
+                <div class="playback-controls">
+                    <div class="progress-bar-small">
+                        <div class="fill" style="width: 35%"></div>
+                    </div>
+                    <div class="time-remain">1:12 / 3:47</div>
+                    <div class="btns">
+                        <span>⏮️</span> <span>⏸️</span> <span>⏭️</span>
+                        <div class="spacer"></div>
+                        <span>🔈</span> <span>⚙️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather -->
+            <div class="widget glass-widget weather-widget-new">
+                <div class="weather-top">
+                    <span class="weather-icon">🌙</span>
+                    <span class="temp-big">26°</span>
+                </div>
+                <div class="location">San Jose</div>
+                <div class="summary">Tornado <span class="time">08:37</span></div>
+            </div>
+
+            <!-- To-Do List -->
+            <div class="widget glass-widget todo-widget">
+                <div class="widget-head">To-Do List <span>✕</span></div>
+                <ul class="todo-list">
+                    <li><input type="checkbox" checked> Finish UI Design</li>
+                    <li><input type="checkbox"> Send the report to Sarah</li>
+                    <li><input type="checkbox"> Call Michael in the evening</li>
+                </ul>
+                <div class="add-todo"><span>+</span></div>
+            </div>
+        </aside>
+
+        <!-- Dynamic Windows Container -->
+        <div id="windows-layer"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
